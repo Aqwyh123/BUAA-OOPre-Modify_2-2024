@@ -1,11 +1,10 @@
 import java.util.ArrayList;
-import java.util.Iterator;
 
-public class BookShelf {
+public class Bookshelf {
     private final int id;
     private final ArrayList<Book> books;
 
-    public BookShelf(int id) {
+    public Bookshelf(int id) {
         this.id = id;
         this.books = new ArrayList<>();
     }
@@ -14,35 +13,21 @@ public class BookShelf {
         books.add(book);
     }
 
-    public BookShelf cloneBookshelf() {
-        BookShelf clone = new BookShelf(id);
+    public Bookshelf cloneBookshelf(int id) {
+        Bookshelf bookshelf = new Bookshelf(id);
         for (Book book : books) {
-            clone.addBook(book);
+            bookshelf.addBook(book.clone());
         }
-        return clone;
+        return bookshelf;
     }
 
     public void filter(int num) {
-        ArrayList<Book> removeBooks = new ArrayList<>();
-
-        for (Iterator<Book> iterator = books.iterator(); iterator.hasNext(); ) {
-            Book book = iterator.next();
-            if (book.getScore() > num) {
-                books.remove(book);
-            }
-        }
+        books.removeIf(book -> book.getScore() < num);
     }
 
-    public void join(BookShelf bookShelf) {
+    public void join(Bookshelf bookShelf) {
         for (Book book : bookShelf.books) {
-            boolean hasBook = false;
-            for (Book book1 : books) {
-                if (book1.equals(book)) {
-                    hasBook = true;
-                    break;
-                }
-            }
-            if (!hasBook) {
+            if (!books.contains(book)) {
                 books.add(book);
             }
         }

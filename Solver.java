@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Solver {
     private final Scanner scanner;
     private final ArrayList<Book> books = new ArrayList<>();
-    private final HashMap<Integer, BookShelf> bookShelves = new HashMap<>();
+    private final HashMap<Integer, Bookshelf> bookShelves = new HashMap<>();
 
     public Solver(Scanner scanner) {
         this.scanner = scanner;
@@ -40,7 +40,7 @@ public class Solver {
     }
 
     private void addBook() {
-        String name = scanner.nextLine();
+        String name = scanner.next();
         String magic = scanner.next();
         Book book = new Book(name, magic);
         books.add(book);
@@ -49,7 +49,9 @@ public class Solver {
     private void addBook2Shelf() {
         int id = scanner.nextInt();
         int num = scanner.nextInt();
-        bookShelves.put(id, new BookShelf(id));
+        if (!bookShelves.containsKey(id)) {
+            bookShelves.put(id, new Bookshelf(id));
+        }
         for (int i = 0; i < num; i++) {
             String name = scanner.next();
             Book book = getBook(name);
@@ -68,10 +70,9 @@ public class Solver {
     }
 
     private void cloneBookShelf() {
-         Scanner scanner = new Scanner(System.in);
         int id1 = scanner.nextInt();
         int id2 = scanner.nextInt();
-        bookShelves.put(id2, bookShelves.get(id1).cloneBookshelf());
+        bookShelves.put(id2, bookShelves.get(id1).cloneBookshelf(id2));
     }
 
     private void filter() {
