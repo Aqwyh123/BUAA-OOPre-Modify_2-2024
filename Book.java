@@ -54,7 +54,7 @@ public class Book implements Cloneable {
             if (a >= magic.length()) {
                 magic = "";
             } else {
-                magic = magic.substring(a, Integer.max(b + 1, magic.length()));
+                magic = magic.substring(a, Integer.min(b + 1, magic.length()));
             }
         } else {
             magic = "";
